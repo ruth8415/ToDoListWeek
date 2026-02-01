@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המשימות שלי - שבוע</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-modal">
+            <h2>👋 ברוכה הבאה!</h2>
+            <p class="login-subtitle">הכניסי שם וסיסמה - אם את חדשה, חשבון ייווצר אוטומטית</p>
+            <form id="loginForm">
+                <input type="text" id="usernameInput" placeholder="שם משתמש" required autocomplete="username">
+                <input type="password" id="passwordInput" placeholder="סיסמה (לפחות 4 תווים)" required autocomplete="current-password">
+                <button type="submit" class="login-btn" id="loginBtn">🚀 התחברי / הירשמי</button>
+            </form>
+            <p class="login-error" id="loginError"></p>
+            
+            <!-- Admin Section -->
+            <button type="button" class="show-users-btn" id="adminToggleBtn">🔐 כניסת מנהל</button>
+            <div class="admin-login" id="adminLogin" style="display: none;">
+                <input type="password" id="adminPasswordInput" placeholder="סיסמת מנהל">
+                <button type="button" class="admin-btn" id="adminLoginBtn">🔓 כנס</button>
+                <p class="admin-error" id="adminError"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="admin-overlay" id="adminOverlay" style="display: none;">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2>🛡️ פאנל מנהל</h2>
+                <button class="admin-close-btn" id="adminCloseBtn">✖️</button>
+            </div>
+            <div class="admin-stats" id="adminStats"></div>
+            <div class="admin-users-list" id="adminUsersList"></div>
+        </div>
+    </div>
+
+    <div class="container" id="appContainer" style="display: none;">
+        <header>
+            <div class="header-top">
+                <h1>המשימות שלי</h1>
+                <button class="logout-btn" id="logoutBtn">🚪 התנתקי</button>
+            </div>
+            <p class="welcome-text" id="welcomeText"></p>
+            <p class="date" id="currentDate"></p>
+        </header>
+
+        <div class="week-tabs">
+            <button class="tab-btn active" data-day="ראשון">ראשון</button>
+            <button class="tab-btn" data-day="שני">שני</button>
+            <button class="tab-btn" data-day="שלישי">שלישי</button>
+            <button class="tab-btn" data-day="רביעי">רביעי</button>
+            <button class="tab-btn" data-day="חמישי">חמישי</button>
+            <button class="tab-btn" data-day="שישי">שישי</button>
+            <button class="tab-btn" data-day="מוצ&quot;ש">מוצ"ש</button>
+        </div>
+
+        <div class="task-input-section">
+            <input type="text" id="taskInput" placeholder="הוסיפי משימה חדשה...">
+            <button id="addTaskBtn" class="add-btn">+ הוסיפי</button>
+        </div>
+
+        <div class="tasks-container" id="tasksContainer">
+            <!-- Tasks will be rendered here -->
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">0% הושלם (0/0)</p>
+        </div>
+
+        <button id="clearWeekBtn" class="clear-btn">🗑️ נקה שבוע</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

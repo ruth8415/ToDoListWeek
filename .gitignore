@@ -1,0 +1,16 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Local files
+*.bat
+*.log
+
+# Local Netlify folder
+.netlify
